@@ -6,3 +6,4 @@ dist/
 *.log
 .env
 desktop/stage/
+desktop/linux-build/
