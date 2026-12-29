@@ -61,7 +61,7 @@ fetch https://github.com/AppImage/appimagetool/releases/download/continuous/appi
 
 # 7. Bundle the libraries. The WebKit helper processes are copied next to the shell, which finds them there.
 WK=/usr/libexec/webkitgtk-6.0
-PATH="$PWD/$TOOLS:$PATH" DEPLOY_GTK_VERSION=4 NO_STRIP=1 "$TOOLS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
+PATH="$PWD/$TOOLS:$PATH" DEPLOY_GTK_VERSION=4 "$TOOLS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
   -e "$APPDIR/usr/bin/inkframe-studio" \
   -e "$APPDIR/usr/bin/node" \
   -e "$WK/WebKitWebProcess" -e "$WK/WebKitNetworkProcess" -e "$WK/WebKitGPUProcess" \
