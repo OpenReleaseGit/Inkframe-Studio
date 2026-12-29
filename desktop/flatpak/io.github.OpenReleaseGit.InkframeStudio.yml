@@ -15,6 +15,7 @@ finish-args:
   - --socket=pulseaudio
   - --socket=fallback-x11
   - --device=dri
+  - --filesystem=xdg-documents
 build-options:
   append-path: /usr/lib/sdk/golang/bin
   env:
