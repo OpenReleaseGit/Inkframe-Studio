@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.OpenReleaseGit.InkframeStudio</id>
+  <name>Inkframe Studio</name>
+  <summary>AI production studio for anime and manga series</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- TODO: set the project license before publishing. None is declared in the repo yet. -->
+  <project_license>NOASSERTION</project_license>
+  <url type="homepage">https://github.com/OpenReleaseGit/Inkframe-Studio</url>
+  <launchable type="desktop-id">io.github.OpenReleaseGit.InkframeStudio.desktop</launchable>
+  <description>
+    <p>Inkframe Studio helps you plan and produce anime and manga series with AI: scripts, characters, scenes, and images, all in one local app.</p>
+  </description>
+  <content_rating type="oars-1.1"/>
+</component>

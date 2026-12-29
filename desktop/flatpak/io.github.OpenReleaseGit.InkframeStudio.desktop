@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Inkframe Studio
+Comment=AI production studio for anime and manga series
+Exec=inkframe-run
+Icon=io.github.OpenReleaseGit.InkframeStudio
+Categories=Graphics;
+Terminal=false
