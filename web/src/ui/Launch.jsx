@@ -24,7 +24,7 @@ function Face() {
           <g clipPath="url(#lx-brush)"><rect className="lx-gleam" x="-14" y="20" width="9" height="24" /></g>
         </svg>
         <div className="lx-name">{['Inkframe', 'Studio'].map((w, k) => <span key={w}>{[...w].map((c, i) => <i key={i} style={{ '--i': k * 8 + i }}>{c}</i>)}</span>)}</div>
-        <div className="lx-by">Created by Zody King</div>
+        <div className="lx-by">Created by <img src="/openrelease.png" alt="OpenRelease" /></div>
       </div>
       <div className="lx-go"><span>Click anywhere to continue</span></div>
     </div>

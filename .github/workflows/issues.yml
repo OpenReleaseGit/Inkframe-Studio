@@ -1,0 +1,43 @@
+name: Sort issues
+# Labels a new issue from the answers in its form. What people write is only compared with the lists below, never run.
+on:
+  issues: { types: [opened, edited] }
+permissions:
+  issues: write
+concurrency: { group: "issue-${{ github.event.issue.number }}" }
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The answer under a heading of the form.
+          said() { printf '%s\n' "$BODY" | tr -d '\r' | awk -v h="### $1" '$0 == h { on = 1; next } on && NF { print; exit }'; }
+          put() { gh label create "$1" --color "$2" --force > /dev/null; add+=("$1"); }
+          add=()
+          case "$(said Area)" in
+            'Characters') put 'area: characters' c5def5 ;;
+            'World and maps') put 'area: world' c5def5 ;;
+            'Codex') put 'area: codex' c5def5 ;;
+            'Story and scripts') put 'area: story' c5def5 ;;
+            'Manga') put 'area: manga' c5def5 ;;
+            'Anime and video editor') put 'area: anime' c5def5 ;;
+            'Voices and sound') put 'area: sound' c5def5 ;;
+            'Art style, covers and logos') put 'area: art' c5def5 ;;
+            'Assistant chat') put 'area: assistant' c5def5 ;;
+            'New series wizard') put 'area: wizard' c5def5 ;;
+            'AI connections and spending') put 'area: ai connections' c5def5 ;;
+            'Files, backups and import') put 'area: files' c5def5 ;;
+            'Export and publish') put 'area: export' c5def5 ;;
+            'Updates') put 'area: updates' c5def5 ;;
+            'Installing or starting the app') put 'area: startup' c5def5 ;;
+          esac
+          case "$(said 'How bad is it?')" in
+            'I lost work or files' | 'The app crashes or will not start') put 'urgent' b60205 ;;
+          esac
+          [ -n "$(said 'What was being made?')" ] && put 'ai result' fbca04
+          for l in "${add[@]}"; do gh issue edit "$NUMBER" --add-label "$l"; done

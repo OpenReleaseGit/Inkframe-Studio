@@ -1,0 +1,138 @@
+name: Report a bad AI result
+description: A picture, clip, voice or text came out wrong, or not at all.
+title: '[AI result] '
+labels:
+- ai result
+body:
+- type: markdown
+  attributes:
+    value: '**Everything here is public.** Leave out API keys, passwords and anything from your series you want to keep private.'
+- type: checkboxes
+  id: before
+  attributes:
+    label: Before you send
+    options:
+    - label: I searched the [existing issues](https://github.com/OpenReleaseGit/Inkframe-Studio/issues?q=is%3Aissue) and this is not there yet.
+      required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: What was being made?
+    options:
+    - Character or character sheet
+    - Manga panel or page
+    - Storyboard
+    - Video clip
+    - Cover or logo
+    - Place, map or item picture
+    - Script or story
+    - Voice or sound
+    - Assistant reply
+    - Something else
+  validations:
+    required: true
+- type: dropdown
+  id: area
+  attributes:
+    label: Area
+    options:
+    - Characters
+    - World and maps
+    - Codex
+    - Story and scripts
+    - Manga
+    - Anime and video editor
+    - Voices and sound
+    - Art style, covers and logos
+    - Assistant chat
+    - New series wizard
+    - AI connections and spending
+    - Files, backups and import
+    - Export and publish
+    - Updates
+    - Installing or starting the app
+    - Something else
+  validations:
+    required: true
+- type: dropdown
+  id: wrong
+  attributes:
+    label: What went wrong?
+    description: Pick all that fit.
+    multiple: true
+    options:
+    - A character looks different
+    - Wrong outfit, colors or height
+    - Wrong number of people
+    - Unwanted text or lettering
+    - Does not follow the story
+    - Wrong style
+    - It failed with an error
+    - It cost more than expected
+    - Something else
+  validations:
+    required: true
+- type: textarea
+  id: result
+  attributes:
+    label: What did you get?
+    description: Drag the picture or clip in here, or paste the text or error.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: What did you want?
+  validations:
+    required: true
+- type: textarea
+  id: prompt
+  attributes:
+    label: Prompt or directions
+    description: What you typed or copied, if anything.
+  validations:
+    required: false
+- type: input
+  id: model
+  attributes:
+    label: AI model
+    description: The model used for this task, from Settings.
+  validations:
+    required: false
+- type: dropdown
+  id: connection
+  attributes:
+    label: AI connection
+    options:
+    - No AI connected
+    - ChatGPT
+    - OpenRouter
+    - Both
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: App version
+    description: Shown in Settings > Updates. Filled in when you come here from the app.
+    placeholder: 1.86.0
+  validations:
+    required: true
+- type: input
+  id: system
+  attributes:
+    label: Windows version
+    description: Filled in when you come here from the app.
+    placeholder: Windows 11
+  validations:
+    required: false
+- type: dropdown
+  id: often
+  attributes:
+    label: Did you try again?
+    options:
+    - 'No'
+    - Yes, and it came out wrong again
+    - Yes, and it was fine
+  validations:
+    required: true

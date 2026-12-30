@@ -23,6 +23,7 @@ process.env.INKFRAME_UPDATE_FEED = `${at}/feed`;
 const up = await import('../server/update.mjs');
 const { history } = await import('../desktop/notes.mjs');
 const { notesIn } = await import('../shared/news.js');
+const { LINKS, filled } = await import('../shared/links.js');
 const { number } = await import('../desktop/number.mjs');
 const { Jobs } = await import('../server/jobs.mjs');
 after(() => { web.close(); rmSync(root, { recursive: true, force: true }); });
@@ -47,9 +48,8 @@ test('only a finished release from this project counts, whatever order GitHub li
   assert.equal(pick([release('1.9.0'), release('1.10.0'), release('1.2.0')]), '1.10.0');
   assert.equal(pick([{ tag_name: 'v3.0.0', assets: [] }, release('1.2.0')]), '1.2.0');
   assert.equal(pick([release('3.0.0', { digest: null }), release('3.0.1', { state: 'starter' }), release('3.0.2', { browser_download_url: 'https://elsewhere.example/x.exe' }), { ...release('4.0.0'), draft: true }, { ...release('4.0.0'), prerelease: true }]), undefined);
-  const real = release('1.2.0', { browser_download_url: 'https://github.com/zodyking/Inkframe-Studio/releases/download/v1.2.0/InkframeStudio.exe' });
-  assert.equal(up.pick([real], up.OFFICIAL)?.version, '1.2.0');
-  assert.equal(up.pick([release('1.2.0', { browser_download_url: 'https://github.com/zodyking/inkframe-studio-fake/releases/download/v1/InkframeStudio.exe' })], up.OFFICIAL), null);
+  for (const owner of ['OpenReleaseGit', 'zodyking']) assert.equal(up.pick([release('1.2.0', { browser_download_url: `https://github.com/${owner}/Inkframe-Studio/releases/download/v1.2.0/InkframeStudio.exe` })], up.OFFICIAL)?.version, '1.2.0');
+  assert.equal(up.pick([release('1.2.0', { browser_download_url: 'https://github.com/OpenReleaseGit/inkframe-studio-fake/releases/download/v1/InkframeStudio.exe' })], up.OFFICIAL), null);
   assert.equal(pick({ message: 'rate limited' }), undefined);
 });
 
@@ -136,4 +136,14 @@ test('running work holds the restart back, and the shell is asked only once it i
     up.answer(`${id} ok`); assert.deepEqual(await good, { restarting: true });
     await until(() => said.includes('INKFRAME_RESTART'));
   } finally { console.log = log; }
+});
+
+test('the links to report a problem or ask for a feature open forms that exist, filled in', () => {
+  for (const to of ['bug', 'feature']) {
+    const q = new URL(filled(to, { version: '1.2.3', system: 'Windows 11 (10.0)' })).searchParams;
+    const form = readFileSync(new URL(`../.github/ISSUE_TEMPLATE/${q.get('template')}`, import.meta.url), 'utf8');
+    assert.equal(q.get('version'), '1.2.3'); assert.match(form, /id: version/);
+    if (to === 'bug') { assert.equal(q.get('system'), 'Windows 11 (10.0)'); assert.match(form, /id: system/); }
+  }
+  assert.equal(filled('repo', { version: '1' }), LINKS.repo);
 });
