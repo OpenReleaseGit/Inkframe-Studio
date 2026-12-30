@@ -1,0 +1,68 @@
+# Flatpak manifest for Inkframe Studio (Linux). Build with build-flatpak.sh.
+# Sources are the local checkout for now; before publishing, switch the app
+# source to a tagged release of the upstream repo with its sha256.
+app-id: io.github.OpenReleaseGit.InkframeStudio
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.golang
+command: inkframe-run
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-documents
+  - --filesystem=~/.local/share/inkframe-studio:create
+build-options:
+  append-path: /usr/lib/sdk/golang/bin
+  env:
+    GOTOOLCHAIN: local
+    GOPATH: /run/build/inkframe-studio/gopath
+    GOCACHE: /run/build/inkframe-studio/gocache
+modules:
+  # Node.js runtime and npm, from the official tarball (checked against nodejs.org's SHASUMS).
+  - name: node
+    buildsystem: simple
+    build-commands:
+      - cp -a ./. /app/
+    sources:
+      - type: archive
+        url: https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz
+        sha256: e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
+
+  - name: inkframe-studio
+    buildsystem: simple
+    # Dependencies are fetched at build time (npm and Go modules). Flathub does not allow this,
+    # so it is only for building here; a Flathub submission needs vendored or generated sources.
+    build-options:
+      build-args:
+        - --share=network
+    build-commands:
+      - npm ci --ignore-scripts --no-audit --no-fund
+      - npm run build
+      - npm prune --omit=dev --no-audit --no-fund
+      - cd desktop && CGO_ENABLED=1 go build -trimpath -ldflags="-s -w" -o /app/bin/inkframe-studio .
+      - mkdir -p /app/share/inkframe/web
+      - cp -a server shared /app/share/inkframe/
+      - cp -a web/dist /app/share/inkframe/web/dist
+      - cp -a node_modules package.json /app/share/inkframe/
+      - find /app/share/inkframe -name '*.map' -delete
+      - install -Dm755 desktop/flatpak/inkframe-run /app/bin/inkframe-run
+      - install -Dm644 desktop/flatpak/io.github.OpenReleaseGit.InkframeStudio.desktop /app/share/applications/io.github.OpenReleaseGit.InkframeStudio.desktop
+      - install -Dm644 desktop/flatpak/io.github.OpenReleaseGit.InkframeStudio.metainfo.xml /app/share/metainfo/io.github.OpenReleaseGit.InkframeStudio.metainfo.xml
+      - install -Dm644 web/public/logo.svg /app/share/icons/hicolor/scalable/apps/io.github.OpenReleaseGit.InkframeStudio.svg
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - node_modules
+          - dist
+          - desktop/linux-build
+          - desktop/runtime
+          - desktop/stage
+          - web/dist

@@ -43,6 +43,9 @@ static void ink_load(const char *url) {
 // Blocks until the window is closed. Must run on the main OS thread.
 static void ink_run(const char *title, int width, int height) {
 	gtk_init();
+	// Registering the application ID lets a sandboxed WebKit process name its accessibility connection.
+	GtkApplication *app = gtk_application_new("io.github.OpenReleaseGit.InkframeStudio", G_APPLICATION_NON_UNIQUE);
+	g_application_register(G_APPLICATION(app), NULL, NULL);
 	ink_loop = g_main_loop_new(NULL, FALSE);
 	GtkWidget *win = gtk_window_new();
 	gtk_window_set_title(GTK_WINDOW(win), title);
