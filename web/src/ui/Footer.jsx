@@ -15,8 +15,8 @@ export default function Footer({ slim }) {
   return (
     <footer className={'foot' + (slim ? ' slim' : '')}>
       <img src="/logo.svg" width="22" height="22" alt="" />
-      <span>Created by <Out to="repo" className="foot-by">Zody King</Out></span>
-      <nav><button onClick={showNews}>What’s new</button><Out to="bug">Report a problem</Out></nav>
+      <span>Created by <Out to="maker" className="foot-by"><img src="/openrelease-symbol.png" alt="" />OpenRelease</Out></span>
+      <nav><button onClick={showNews}>What’s new</button><Out to="bug">Report a problem</Out><Out to="feature">Request a feature</Out></nav>
       <Out to="repo" className="foot-star"><GitHub />Rate this repo<Star size={15} /></Out>
     </footer>
   );

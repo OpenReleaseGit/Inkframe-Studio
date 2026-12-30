@@ -6,10 +6,11 @@ import { join } from 'node:path';
 import { Settings, STATE } from './db.mjs';
 import { Jobs } from './jobs.mjs';
 
-const REPO = 'zodyking/inkframe-studio', EXE = 'InkframeStudio.exe', EVERY = 10 * 60e3, AGAIN = 60e3, RETRY = 3 * 60e3, STALL = 60e3; // GitHub allows 60 looks an hour from one address
+const REPO = 'OpenReleaseGit/Inkframe-Studio', EXE = 'InkframeStudio.exe', EVERY = 10 * 60e3, AGAIN = 60e3, RETRY = 3 * 60e3, STALL = 60e3; // GitHub allows 60 looks an hour from one address
 const FEED = process.env.INKFRAME_UPDATE_FEED || `https://api.github.com/repos/${REPO}/releases?per_page=20`; // the setting is for tests
-export const OFFICIAL = `https://github.com/${REPO}/releases/download/`;
-const FROM = process.env.INKFRAME_UPDATE_FEED ? new URL(FEED).origin : OFFICIAL;
+// The project moved here from zodyking. Files listed under either address are its own.
+export const OFFICIAL = [REPO, 'zodyking/Inkframe-Studio'].map((r) => `https://github.com/${r}/releases/download/`);
+const FROM = process.env.INKFRAME_UPDATE_FEED ? [new URL(FEED).origin] : OFFICIAL;
 // The same facts as a plain file with every release, for when GitHub's API turns this address away.
 const SPARE = process.env.INKFRAME_UPDATE_FEED ? new URL('/update.json', FEED).href : `https://github.com/${REPO}/releases/latest/download/update.json`;
 export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -29,7 +30,7 @@ export function pick(releases, from = FROM) {
   for (const r of Array.isArray(releases) ? releases : []) {
     const a = !r.draft && !r.prerelease && parts(r.tag_name) && r.assets?.find((x) => x.name === EXE && x.state === 'uploaded');
     const sha = a && /^sha256:([0-9a-f]{64})$/i.exec(a.digest || '')?.[1].toLowerCase();
-    if (!sha || !(a.size > 0) || !String(a.browser_download_url).toLowerCase().startsWith(from.toLowerCase())) continue;
+    if (!sha || !(a.size > 0) || ![from].flat().some((f) => String(a.browser_download_url).toLowerCase().startsWith(f.toLowerCase()))) continue;
     if (!best || newer(r.tag_name, best.version)) best = { version: parts(r.tag_name).join('.'), url: a.browser_download_url, size: a.size, sha };
   }
   return best;

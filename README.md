@@ -1,14 +1,14 @@
 <div align="center">
 
-<a href="https://github.com/zodyking/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/hero.webp" alt="Inkframe Studio: Create Anime & Manga Series With AI" width="100%"></a>
+<a href="https://github.com/OpenReleaseGit/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/hero.webp" alt="Inkframe Studio: Create Anime & Manga Series With AI" width="100%"></a>
 
 ### You bring the idea. Walk out with a series.
 
 Write it, cast it, draw it, animate it and cut it, all in one free Windows app.
 
-<a href="https://github.com/zodyking/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/download.webp" width="445" alt="Download for Windows"></a>
+<a href="https://github.com/OpenReleaseGit/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/download.webp" width="445" alt="Download for Windows"></a>
 
-<sub>Windows 10 and 11 · Nothing to install · <a href="https://github.com/zodyking/Inkframe-Studio/releases/latest">Latest release</a></sub>
+<sub>Windows 10 and 11 · Nothing to install · <a href="https://github.com/OpenReleaseGit/Inkframe-Studio/releases/latest">Latest release</a></sub>
 
 </div>
 
@@ -151,11 +151,25 @@ The download is for Windows. On other systems you can run it from source, below.
 
 <div align="center">
 
-<a href="https://github.com/zodyking/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/waiting.webp" alt="Your episode one is waiting." width="100%"></a>
+<a href="https://github.com/OpenReleaseGit/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/waiting.webp" alt="Your episode one is waiting." width="100%"></a>
 
 <br><br>
 
-<a href="https://github.com/zodyking/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/download.webp" width="445" alt="Download for Windows"></a>
+<a href="https://github.com/OpenReleaseGit/Inkframe-Studio/releases/latest/download/InkframeStudio.exe"><img src="docs/promo/download.webp" width="445" alt="Download for Windows"></a>
+
+</div>
+
+<br>
+
+<div align="center">
+
+### Found a problem? Have an idea?
+
+[Report a problem](https://github.com/OpenReleaseGit/Inkframe-Studio/issues/new?template=bug.yml) · [Report a bad AI result](https://github.com/OpenReleaseGit/Inkframe-Studio/issues/new?template=ai-result.yml) · [Request a feature](https://github.com/OpenReleaseGit/Inkframe-Studio/issues/new?template=feature.yml)
+
+<br>
+
+<a href="https://github.com/OpenReleaseGit"><img src="docs/openrelease.png" width="260" alt="Made by OpenRelease"></a>
 
 </div>
 

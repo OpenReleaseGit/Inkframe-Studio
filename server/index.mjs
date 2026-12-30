@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import * as guard from './guard.mjs';
+import { version as osName, release as osRelease } from 'node:os';
 import * as update from './update.mjs';
 import * as backup from './backup.mjs';
 import { troubles } from './vault.mjs';
@@ -54,7 +55,7 @@ import { moveOut } from './browser.mjs';
 import { spending, wallet } from './ai/spending.mjs';
 import { cutout } from '../shared/workflow.js';
 import { samplePrompt } from '../shared/style.js';
-import { LINKS } from '../shared/links.js';
+import { LINKS, filled } from '../shared/links.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const WEB = join(ROOT, '..', 'web', 'dist');
@@ -408,7 +409,7 @@ on('POST', '/api/reveal', ({ b }) => {
 
 // Links in the footer open in the user's own browser. Only these addresses, never one the page sends.
 on('POST', '/api/open', async ({ b }) => {
-  const url = Object.hasOwn(LINKS, b.to || '') && LINKS[b.to];
+  const url = Object.hasOwn(LINKS, b.to || '') && filled(b.to, { version: update.VERSION, system: `${osName()} (${osRelease()})` });
   if (!url) throw Object.assign(new Error('Unknown page'), { status: 400 });
   const c = process.platform === 'win32' ? ['rundll32.exe', ['url.dll,FileProtocolHandler', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
   await new Promise((ok, no) => { const x = spawn(c[0], c[1], { detached: true, stdio: 'ignore', windowsHide: true }); x.on('error', no); x.on('spawn', ok); x.unref(); });
