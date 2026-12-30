@@ -1,7 +1,19 @@
 #!/bin/sh
-# Starts Inkframe Studio with its data in the app's own Flatpak data folder.
-# The AppImage keeps its data in ~/Documents and a per-install device key, so the two cannot share a library.
-INKFRAME_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/InkFrame Studio"
-INKFRAME_STATE="${XDG_DATA_HOME:-$HOME/.local/share}/inkframe-studio"
+# Starts Inkframe Studio on the same library and device key as the AppImage, so both can be used.
+# The device key lives in ~/.local/share/inkframe-studio. It is copied in here, or created there if neither exists yet.
+HOST_STATE="$HOME/.local/share/inkframe-studio"
+STATE="${XDG_DATA_HOME:-$HOME/.local/share}/inkframe-studio"
+mkdir -p "$HOST_STATE" "$STATE"
+if [ ! -f "$HOST_STATE/device.key" ]; then
+  if [ -f "$STATE/device.key" ]; then
+    cp "$STATE/device.key" "$HOST_STATE/device.key"
+  else
+    head -c 32 /dev/urandom > "$HOST_STATE/device.key"
+  fi
+  chmod 600 "$HOST_STATE/device.key"
+fi
+cp "$HOST_STATE/device.key" "$STATE/device.key" && chmod 600 "$STATE/device.key"
+INKFRAME_HOME="$HOME/Documents/InkFrame Studio"
+INKFRAME_STATE="$STATE"
 export INKFRAME_HOME INKFRAME_STATE
 exec inkframe-studio "$@"

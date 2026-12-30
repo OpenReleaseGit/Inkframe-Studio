@@ -16,6 +16,7 @@ finish-args:
   - --socket=fallback-x11
   - --device=dri
   - --filesystem=xdg-documents
+  - --filesystem=~/.local/share/inkframe-studio:create
 build-options:
   append-path: /usr/lib/sdk/golang/bin
   env:
